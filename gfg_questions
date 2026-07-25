@@ -184,51 +184,33 @@ class Solution {
 // }
 
 
+2415. Reverse Odd Levels of Binary Tree
+Given the root of a perfect binary tree, reverse the node values at each odd level of the tree.
 
-You are given an m x n matrix board containing letters 'X' and 'O', capture regions that are surrounded:
+For example, suppose the node values at level 3 are [2,1,3,4,7,11,29,18], then it should become [18,29,11,7,4,3,1,2].
+Return the root of the reversed tree.
+A binary tree is perfect if all parent nodes have two children and all leaves are on the same level.
+The level of a node is the number of edges along the path between it and the root node.
 
-Connect: A cell is connected to adjacent cells horizontally or vertically.
-Region: To form a region connect every 'O' cell.
-Surround: The region is surrounded with 'X' cells if you can connect the region with 'X' cells and none of the region cells are on the edge of the board.
-To capture a surrounded region, replace all 'O's with 'X's in-place within the original 
-board. You do not need to return anything.
+Input: root = [2,3,5,8,13,21,34]
+Output: [2,5,3,8,13,21,34]
 
-Example 1:
-Input: board = [["X","X","X","X"],["X","O","O","X"],["X","X","O","X"],["X","O","X","X"]]
-Output: [["X","X","X","X"],["X","X","X","X"],["X","X","X","X"],["X","O","X","X"]]
-Example 2:
-board = [["X","X","X"],["X","O","O"],["X","O","X"],["X","X","X"]]
-Output= [["X","X","X"],["X","O","O"],["X","O","X"],["X","X","X"]]
 
-//if any one of the zeroes forming a region, are part of the border, then we should not make them to X
 class Solution {
-    public void solve(char[][] board) {
-        if (board == null || board.length == 0) return;
-        int m = board.length, n = board[0].length;
-
-        for (int i = 0; i < m; i++) {
-            dfs(board, i, 0);
-            dfs(board, i, n - 1);
-        }
-        for (int j = 0; j < n; j++) {
-            dfs(board, 0, j); 
-            dfs(board, m - 1, j);
-        }
-
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (board[i][j] == 'O') board[i][j] = 'X';
-                if (board[i][j] == '#') board[i][j] = 'O';
-            }
-        }
+    public TreeNode reverseOddLevels(TreeNode root) {
+        dfs(root.left, root.right, 1);
+        return root;
     }
-    private void dfs(char[][] board, int i, int j) {
-        if (i<0 || j<0 || i >= board.length || j >=board[0].length|| board[i][j]!= 'O') return;
-
-        board[i][j] = '#';
-        dfs(board, i + 1, j);
-        dfs(board, i - 1, j);
-        dfs(board, i, j + 1);
-        dfs(board, i, j - 1);
+    private void dfs(TreeNode a, TreeNode b, int level) {
+        if (a == null || b == null) return;
+        if (level % 2 == 1) {
+            int temp = a.val;
+            a.val = b.val;
+            b.val = temp;
+        }
+        
+        //VERYYYYYYY NICEEEE
+        dfs(a.left, b.right, level + 1);
+        dfs(a.right, b.left, level + 1);
     }
 }
