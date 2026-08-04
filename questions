@@ -257,3 +257,52 @@ class Solution {
         dfs(a.right, b.left, level + 1);
     }
 }
+
+Q : return the Minimum size of the  ---------------------**Vertex cover**
+n an undirected graph, the minimum vertex cover size is the smallest number of vertices 
+you need to pick so that every edge has at least one endpoint in the chosen set.
+
+It checks all possible subsets of vertices.
+For each subset, it verifies if every edge is covered.
+It then returns the smallest valid subset size.
+This guarantees the true minimum vertex cover size (in your case, 3).
+Downside: exponential runtime (O(2^n)), so only feasible for small graphs.
+
+Code: 
+class VertexCoverExact {
+    public static int minVertexCover(int n, List<int[]> edges) {
+        int minCover = n; // upper bound
+        // iterate over all subsets of vertices
+        for (int mask = 0; mask < (1 << n); mask++) {
+            Set<Integer> cover = new HashSet<>();
+            for (int v = 0; v < n; v++) {
+                if ((mask & (1 << v)) != 0) cover.add(v);
+            }
+            if (isValidCover(cover, edges)) {
+                minCover = Math.min(minCover, cover.size());
+            }
+        }
+        return minCover;
+    }
+
+    private static boolean isValidCover(Set<Integer> cover, List<int[]> edges) {
+        for (int[] e : edges) {
+            if (!cover.contains(e[0]) && !cover.contains(e[1])) {
+                return false; // edge not covered
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int n = 7; // vertices 0..6
+        List<int[]> edges = Arrays.asList(
+            new int[]{0,1}, new int[]{0,3}, new int[]{1,2},
+            new int[]{1,4}, new int[]{4,2}, new int[]{4,5},
+            new int[]{2,5}, new int[]{2,6}
+        );
+
+        System.out.println("Minimum Vertex Cover Size: " +
+            minVertexCover(n, edges)); // Output: 3
+    }
+}
